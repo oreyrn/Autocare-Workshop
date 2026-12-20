@@ -1,0 +1,8 @@
+{
+  "name": "Auto Care Workshop Auckland Park",
+  "description": "Reliable auto care, mechanical repairs, routine servicing and engine diagnostics at 4 Marie Rd, Richmond, Johannesburg (Auckland Park area).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

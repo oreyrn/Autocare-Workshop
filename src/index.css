@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #17233F;
+  --color-navy-deep: #0F1830;
+  --color-navy-border: #2D3B5E;
+  --color-navy-muted: #B8C1D6;
+  --color-orange: #F77009;
+  --color-orange-hover: #DB5F00;
+  --color-canvas: #F5F6F8;
+  --color-evidence: #EEF0F4;
+  --color-ink: #111A2E;
+  --color-muted: #5A6478;
+  --color-line: #D8DCE4;
+  --color-input-line: #C3C9D4;
+  --color-star: #F2B01E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  /* Accessible focus rings per brand.md */
+  :focus-visible {
+    outline: 2px solid #F77009;
+    outline-offset: 2px;
+  }
+
+  .on-navy :focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #F77009;
+  }
+}
+
+/* Signature workshop slanted section edges (used at most 3 times per page) */
+.slash-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 48px));
+}
+
+.slash-top {
+  clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 767px) {
+  .slash-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 28px));
+  }
+  .slash-top {
+    clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Subtle scroll reveal animation obeying prefers-reduced-motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .reveal {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
